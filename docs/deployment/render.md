@@ -97,3 +97,5 @@ If you later move migrations to Render’s **pre-deploy command**, remember it i
 - `render.yaml` — Blueprint definition.
 - `backend/Dockerfile` — production image (non-root, health check uses **`PORT`** when set).
 - `backend/.env.example` — local env template.
+- `docs/deployment/vercel.md` — deploy the React (Vite) frontend to Vercel and set **`CORS_ORIGINS`** to match.
+- `docs/deployment/docker-hub.md` — publish **`inventory-backend`** / **`inventory-frontend`** images via GitHub Actions.
