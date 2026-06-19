@@ -1,0 +1,42 @@
+# Git / IDE
+.git
+.gitignore
+.cursor
+.idea
+.vscode
+*.swp
+*.swo
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv
+venv
+.env
+.env.*
+!.env.example
+
+# Tests / coverage (not needed in production image)
+.pytest_cache
+.coverage
+htmlcov
+.tox
+.mypy_cache
+.ruff_cache
+tests
+
+# Docs / misc
+*.md
+docs
+
+# Build artifacts
+dist
+build
+*.egg-info
+
+# OS
+.DS_Store
+Thumbs.db
