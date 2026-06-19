@@ -37,7 +37,7 @@ The backend runs **Alembic migrations** on startup, then **Uvicorn**.
    python -m venv .venv
    source .venv/bin/activate
    pip install -r requirements.txt -r requirements-dev.txt
-   export DATABASE_URL=postgresql+psycopg://ims:ims@localhost:5432/ims
+   export DATABASE_URL=postgresql+psycopg2://ims:ims@localhost:5432/ims
    alembic upgrade head
    uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
    ```

@@ -27,7 +27,7 @@ Adjust `region`, `plan`, and names in `render.yaml` to match your account and bu
    - **`DATABASE_URL`**: paste the **Internal Database URL** (preferred for the web service in the same region) or **External** URL if required.
 
 3. **URL scheme for this app**  
-   Render often provides `postgres://` or `postgresql://…` without a SQLAlchemy dialect. The backend normalizes these to **`postgresql+psycopg://…`** automatically in `app/core/config.py` so **SQLAlchemy + psycopg3** work without hand-editing the string.
+   Render often provides `postgres://` or `postgresql://…` without a SQLAlchemy driver prefix. The backend normalizes these to **`postgresql+psycopg2://…`** in `app/core/config.py` so **SQLAlchemy + psycopg2** are used explicitly.
 
 ## Environment variables
 
@@ -59,6 +59,7 @@ Optional: copy `backend/.env.example` for local development; production values l
 On each container start, the image **`CMD`** runs **`backend/start.sh`**, which runs **`alembic upgrade head`** then **`exec uvicorn`** (see `backend/Dockerfile`). **`PORT`** is honored for hosting platforms like Render.
 
 If you later move migrations to Render’s **pre-deploy command**, remember it is **only available on paid web services** and runs in a separate environment—many teams keep migrations in the container start script instead.
+
 ## Troubleshooting
 
 ### Build fails (Docker)
@@ -70,7 +71,7 @@ If you later move migrations to Render’s **pre-deploy command**, remember it i
 
 - Ensure **`DATABASE_URL`** is set and the web service and database are in a compatible **region**.
 - Prefer the **internal** URL for the API service when both are on Render.
-- If you see SSL errors, use the connection string Render provides (often includes `sslmode=require`); psycopg3 generally accepts query params on the URL.
+- If you see SSL errors, use the connection string Render provides (often includes `sslmode=require`); psycopg2 generally accepts query params on the URL.
 
 ### `CORS` errors in the browser
 
@@ -89,7 +90,7 @@ If you later move migrations to Render’s **pre-deploy command**, remember it i
 
 ### Wrong SQLAlchemy driver error
 
-- If you bypass the normalizer and set `DATABASE_URL` manually, use **`postgresql+psycopg://`** for this codebase.
+- If you bypass the normalizer and set `DATABASE_URL` manually, use **`postgresql+psycopg2://`** for this codebase.
 
 ## Related files
 

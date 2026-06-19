@@ -34,10 +34,8 @@ target_metadata = Base.metadata
 
 
 def get_url() -> str:
-    url = os.environ.get("DATABASE_URL")
-    if url:
-        return url
-    return get_settings().database_url
+    """Always use Settings so URL is normalized to postgresql+psycopg2:// (explicit psycopg2 driver)."""
+    return str(get_settings().database_url)
 
 
 def run_migrations_offline() -> None:

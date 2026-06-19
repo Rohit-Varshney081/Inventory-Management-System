@@ -31,7 +31,7 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app \
     PATH="/opt/venv/bin:$PATH"
 
-# libpq: psycopg client; no compiler or pip in final image
+# libpq: used by psycopg2 for SSL to managed Postgres; wheels cover most cases
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libpq5 \
     && rm -rf /var/lib/apt/lists/* \

@@ -11,29 +11,31 @@ class Settings(BaseSettings):
 
     app_name: str = "IMS API"
     database_url: str = Field(
-        default="postgresql+psycopg://ims:ims@localhost:5432/ims",
-        description="SQLAlchemy database URL (sync psycopg3)",
+        default="postgresql+psycopg2://ims:ims@localhost:5432/ims",
+        description="SQLAlchemy URL (psycopg2). Plain postgresql:// is rewritten to postgresql+psycopg2:// for an explicit driver.",
     )
     log_level: str = "INFO"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     database_ssl_mode: str | None = Field(
         default=None,
-        description="If set (e.g. require), passed to psycopg as sslmode. Use require for managed Postgres (e.g. Render) when not already in DATABASE_URL.",
+        description="If set (e.g. require), passed as connect_arg sslmode (psycopg2). Use require for managed Postgres when not already in DATABASE_URL.",
     )
 
     @field_validator("database_url", mode="before")
     @classmethod
-    def normalize_database_url_for_psycopg(cls, v: object) -> object:
-        """Render/Heroku-style URLs often use postgres:// or postgresql:// without a driver."""
+    def normalize_database_url_for_psycopg2(cls, v: object) -> object:
+        """Normalize Render-style URLs to the psycopg2 SQLAlchemy dialect."""
         if not isinstance(v, str):
             return v
         s = v.strip()
-        if s.startswith("postgresql+psycopg://"):
+        if s.startswith("postgresql+psycopg2://"):
             return s
+        if s.startswith("postgresql+psycopg://"):
+            return "postgresql+psycopg2://" + s.removeprefix("postgresql+psycopg://")
         if s.startswith("postgres://"):
-            return "postgresql+psycopg://" + s.removeprefix("postgres://")
+            return "postgresql+psycopg2://" + s.removeprefix("postgres://")
         if s.startswith("postgresql://"):
-            return "postgresql+psycopg://" + s.removeprefix("postgresql://")
+            return "postgresql+psycopg2://" + s.removeprefix("postgresql://")
         return s
 
     @field_validator("database_ssl_mode", mode="before")
