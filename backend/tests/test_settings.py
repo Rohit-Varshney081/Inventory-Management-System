@@ -22,6 +22,16 @@ def test_database_url_already_psycopg_unchanged() -> None:
     assert str(s.database_url) == raw
 
 
+def test_database_ssl_mode_empty_string_becomes_none() -> None:
+    s = Settings(database_ssl_mode="")
+    assert s.database_ssl_mode is None
+
+
+def test_database_ssl_mode_preserved() -> None:
+    s = Settings(database_ssl_mode="require")
+    assert s.database_ssl_mode == "require"
+
+
 def test_database_url_from_env_normalized() -> None:
     with mock.patch.dict(os.environ, {"DATABASE_URL": "postgres://a:b@c:1/d"}, clear=False):
         s = Settings()

@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     )
     log_level: str = "INFO"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    database_ssl_mode: str | None = Field(
+        default=None,
+        description="If set (e.g. require), passed to psycopg as sslmode. Use require for managed Postgres (e.g. Render) when not already in DATABASE_URL.",
+    )
 
     @field_validator("database_url", mode="before")
     @classmethod
@@ -31,6 +35,13 @@ class Settings(BaseSettings):
         if s.startswith("postgresql://"):
             return "postgresql+psycopg://" + s.removeprefix("postgresql://")
         return s
+
+    @field_validator("database_ssl_mode", mode="before")
+    @classmethod
+    def empty_database_ssl_mode_to_none(cls, v: object) -> object:
+        if v is None or (isinstance(v, str) and not v.strip()):
+            return None
+        return v
 
     @field_validator("log_level")
     @classmethod

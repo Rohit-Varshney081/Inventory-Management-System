@@ -9,5 +9,9 @@ from app.core.config import get_settings
 
 _settings = get_settings()
 
-engine = create_engine(_settings.database_url, pool_pre_ping=True)
+engine_kwargs: dict[str, object] = {"pool_pre_ping": True}
+if _settings.database_ssl_mode:
+    engine_kwargs["connect_args"] = {"sslmode": _settings.database_ssl_mode}
+
+engine = create_engine(_settings.database_url, **engine_kwargs)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

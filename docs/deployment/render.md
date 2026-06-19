@@ -34,6 +34,7 @@ Adjust `region`, `plan`, and names in `render.yaml` to match your account and bu
 | Variable | Required | Description |
 |----------|----------|-------------|
 | **`DATABASE_URL`** | Yes | Linked from the Render Postgres **connectionString** in Blueprint, or set manually. |
+| **`DATABASE_SSL_MODE`** | No | If the URL has no `sslmode`, set to **`require`** for TLS to managed Postgres (same effect as appending `?sslmode=require` safely). |
 | **`LOG_LEVEL`** | No | Default `INFO`. |
 | **`CORS_ORIGINS`** | Yes for browser clients | Comma-separated list of allowed **origins** (scheme + host + port). Must include your SPA URL, e.g. `https://my-app.onrender.com`. No trailing slash. |
 | **`PORT`** | Set by Render | Injected at runtime; **`backend/start.sh`** passes it to Uvicorn (`${PORT:-8000}`). Do not set manually unless you know what you are doing. |
