@@ -36,7 +36,7 @@ Adjust `region`, `plan`, and names in `render.yaml` to match your account and bu
 | **`DATABASE_URL`** | Yes | Linked from the Render Postgres **connectionString** in Blueprint, or set manually. |
 | **`LOG_LEVEL`** | No | Default `INFO`. |
 | **`CORS_ORIGINS`** | Yes for browser clients | Comma-separated list of allowed **origins** (scheme + host + port). Must include your SPA URL, e.g. `https://my-app.onrender.com`. No trailing slash. |
-| **`PORT`** | Set by Render | Injected at runtime; **`dockerCommand`** in `render.yaml` passes it to Uvicorn. Do not set manually unless you know what you are doing. |
+| **`PORT`** | Set by Render | Injected at runtime; **`backend/start.sh`** passes it to Uvicorn (`${PORT:-8000}`). Do not set manually unless you know what you are doing. |
 
 Optional: copy `backend/.env.example` for local development; production values live in the Render service **Environment** tab.
 
@@ -55,12 +55,9 @@ Optional: copy `backend/.env.example` for local development; production values l
 
 ### Migrations
 
-Migrations run on every deploy via **`dockerCommand`**:
+On each container start, the image **`CMD`** runs **`backend/start.sh`**, which runs **`alembic upgrade head`** then **`exec uvicorn`** (see `backend/Dockerfile`). **`PORT`** is honored for hosting platforms like Render.
 
-`alembic upgrade head && exec uvicorn …`
-
-If you later move migrations to Render’s **pre-deploy command**, remember it is **only available on paid web services** and runs in a separate environment—prefer the bundled `dockerCommand` approach for simplicity on Starter.
-
+If you later move migrations to Render’s **pre-deploy command**, remember it is **only available on paid web services** and runs in a separate environment—many teams keep migrations in the container start script instead.
 ## Troubleshooting
 
 ### Build fails (Docker)

@@ -47,6 +47,8 @@ COPY --chown=ims:ims alembic ./alembic
 COPY --chown=ims:ims app ./app
 
 USER ims
+COPY --chown=ims:ims start.sh ./start.sh
+RUN chmod +x start.sh
 
 EXPOSE 8000
 
@@ -54,6 +56,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
     CMD ["sh", "-c", "python -c \"import os, urllib.request; p=os.environ.get('PORT','8000'); urllib.request.urlopen('http://127.0.0.1:'+p+'/api/v1/health', timeout=4)\""]
 
-# Override in orchestration if you need migrations first, e.g.:
-#   command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Migrations then API (override with `dockerCommand` / compose `command` if you skip migrations here)
+CMD ["./start.sh"]
